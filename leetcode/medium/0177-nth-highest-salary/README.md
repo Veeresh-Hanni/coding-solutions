@@ -71,20 +71,18 @@ Output:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 153 ms  
-**Memory:** 0B  
-**Submitted:** 2026-12-08T10:26:42.531Z  
+**Runtime:** 372 ms (beats 92.26%)  
+**Memory:** 0B (beats 100.00%)  
+**Submitted:** 2026-12-08T10:30:55.881Z  
 
 ```sql
 CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
 BEGIN
   RETURN (
       # Write your MySQL query statement below.
-        SELECT x.salary as `getNthHighestSalary(N)`
+        SELECT MAX(x.salary) as `getNthHighestSalary(N)`
             FROM ( SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) as rn FROM Employee) as x
-        WHERE CASE WHEN x.rn = N THEN x.salary
-                ELSE NULL
-                END
+        WHERE x.rn = N 
   );
 END
 ```
