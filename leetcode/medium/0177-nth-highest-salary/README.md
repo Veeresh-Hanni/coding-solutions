@@ -73,16 +73,22 @@ Output:
 **Language:** SQL  
 **Runtime:** 372 ms (beats 92.26%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-12-08T10:30:55.881Z  
+**Submitted:** 2026-12-08T10:35:21.272Z  
 
 ```sql
 CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
 BEGIN
+SET N = N - 1;
   RETURN (
       # Write your MySQL query statement below.
-        SELECT MAX(x.salary) as `getNthHighestSalary(N)`
-            FROM ( SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) as rn FROM Employee) as x
-        WHERE x.rn = N 
+        -- SELECT MAX(salary) as `getNthHighestSalary(N)`
+        --     FROM ( SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) as rn FROM Employee) as x
+        -- WHERE x.rn = N 
+        SELECT DISTINCT Salary
+        FROM Employee
+        ORDER BY Salary DESC
+        LIMIT 1 OFFSET N
+        
   );
 END
 ```
