@@ -46,14 +46,18 @@ It is impossible to make s using a prefix of arr.
 
 **Language:** Python  
 **Runtime:** 0 ms  
-**Memory:** 18.9 MB  
-**Submitted:** 2026-12-19T08:43:02.896Z  
+**Memory:** 19.2 MB  
+**Submitted:** 2026-12-19T08:44:05.133Z  
 
 ```py
 class Solution:
     def isPrefixString(self, s: str, words: list[str]) -> bool:
+        n = len(words)
         conc = "".join(words)
         
+        if len(s) < n:
+            return False
+            
         is_prefix = False
         if s in conc and conc.startswith(s):
             for idx in range(len(words)):
